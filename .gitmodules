@@ -1,0 +1,6 @@
+[submodule ".bob/skills/latex-ppt-slide"]
+	path = .bob/skills/latex-ppt-slide
+	url = https://github.com/matsumon-development/latex-ppt-slide.git
+[submodule ".bob/skills/typst-fletcher-diagram"]
+	path = .bob/skills/typst-fletcher-diagram
+	url = https://github.com/matsumon-development/typst-fletcher-diagram.git

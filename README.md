@@ -2,35 +2,54 @@
 
 IBM Bob を使って、汎用的なプレゼンテーション資料（16:9 の PowerPoint 風 PDF スライド）を作成するためのリポジトリです。
 
-- スライド本体: **LuaLaTeX (Beamer)** — `.bob/skills/latex-ppt-slide`
-- 構成図・フロー図: **Typst + Fletcher** — `.bob/skills/typst-fletcher-diagram`
+- スライド本体: **LuaLaTeX (Beamer)** — [`latex-ppt-slide`](https://github.com/matsumon-development/latex-ppt-slide)
+- 構成図・フロー図: **Typst + Fletcher** — [`typst-fletcher-diagram`](https://github.com/matsumon-development/typst-fletcher-diagram)
 - レイアウト確認用の画像化: **Poppler (`pdftoppm`)**
 
+スキルはそれぞれ独立したリポジトリで公開しており、このリポジトリからは `.bob/skills/` 配下に git submodule として取り込んでいます。
 Bob への指示内容は [AGENT.md](AGENT.md) にまとめています。
 
 ## 使い方
 
-1. 下記「環境構築」で必要なツールをインストールする。
-2. このリポジトリを IBM Bob で開く。
-3. Bob に依頼する。例:
+1. submodule ごと clone する。
+   ```bash
+   git clone --recursive https://github.com/matsumon-development/general-presentation.git
+   # すでに clone 済みで .bob/skills/ が空の場合
+   git submodule update --init
+   ```
+2. 下記「環境構築」で必要なツールをインストールする。
+3. このリポジトリを IBM Bob で開く。
+4. Bob に依頼する。例:
    - 「`docs/design.md` をもとに、社内向けのシステム概要説明スライドを 8 枚程度で作って」
    - 「新サービスの提案資料を作って。構成図も入れて」
-4. 成果物は `decks/<YYYYMMDD>-<topic>/slides.pdf` に出力されます。
+5. 成果物は `decks/<YYYYMMDD>-<topic>/slides.pdf` に出力されます。
 
 ## ディレクトリ構成
 
 ```
 .
 ├── AGENT.md                      # Bob 向けの作業指示
+├── .gitmodules
 ├── README.md
 ├── .bob/skills/
-│   ├── latex-ppt-slide/          # スライド生成スキル（親）
-│   └── typst-fletcher-diagram/   # 図生成スキル（子）
+│   ├── latex-ppt-slide/          # スライド生成スキル（親・submodule）
+│   └── typst-fletcher-diagram/   # 図生成スキル（子・submodule）
 └── decks/                        # 作成した資料（デッキごとにディレクトリ）
     └── <YYYYMMDD>-<topic>/
         ├── slides.tex
         ├── slides.pdf
         └── figures/
+```
+
+## スキルの更新
+
+スキル本体の修正は各スキルのリポジトリで行い、このリポジトリでは参照先のコミットを更新します。
+
+```bash
+# 各スキルの最新の main を取り込む
+git submodule update --remote
+git add .bob/skills
+git commit -m "Update skills"
 ```
 
 ## 環境構築
@@ -185,6 +204,7 @@ ls preview*.png
 
 | 症状 | 対処 |
 | --- | --- |
+| `.bob/skills/` 配下が空で Bob がスキルを認識しない | submodule が未取得。`git submodule update --init` を実行 |
 | `lualatex: command not found` | TeX Live のパスが通っていない。macOS は `eval "$(/usr/libexec/path_helper)"` 後にターミナルを再起動 |
 | `! LaTeX Error: File 'xxx.sty' not found.` | 不足パッケージを `sudo tlmgr install <パッケージ名>` で追加（BasicTeX 利用時に発生しやすい） |
 | 初回の `lualatex` が非常に遅い | LuaLaTeX のフォントキャッシュ生成によるもの。2回目以降は速くなる |

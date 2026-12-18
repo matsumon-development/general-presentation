@@ -10,6 +10,9 @@
 | `latex-ppt-slide`（親） | `.bob/skills/latex-ppt-slide/SKILL.md` | LuaLaTeX (Beamer) で PowerPoint 風スライドを作成・ビルド・視覚検証する |
 | `typst-fletcher-diagram`（子） | `.bob/skills/typst-fletcher-diagram/SKILL.md` | Typst + Fletcher でアーキテクチャ図・構成図・フロー図を PDF 化する |
 
+- 2つのスキルは独立したリポジトリの git submodule です。`.bob/skills/` 配下が空の場合は、`git submodule update --init` の実行をユーザーに案内する。
+- スキル自体の改善を頼まれた場合は、submodule 内で変更したことと、各スキルのリポジトリへのコミット・プッシュが別途必要であることをユーザーに伝える。
+
 ### スキルの使い分け
 
 - **「スライドを作って」「プレゼン資料を作って」「発表資料にまとめて」** などの依頼 → 必ず `latex-ppt-slide` スキルを読み込んでから作業を開始する。
