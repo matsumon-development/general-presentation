@@ -1,13 +1,13 @@
 # general-presentation
 
-IBM Bob を使って、汎用的なプレゼンテーション資料（16:9 の PowerPoint 風 PDF スライド）を作成するためのリポジトリです。
+IBM Bob や Claude Code を使って、汎用的なプレゼンテーション資料（16:9 の PowerPoint 風 PDF スライド）を作成するためのリポジトリです。
 
 - スライド本体: **LuaLaTeX (Beamer)** — [`latex-ppt-slide`](https://github.com/matsumon-development/latex-ppt-slide)
 - 構成図・フロー図: **Typst + Fletcher** — [`typst-fletcher-diagram`](https://github.com/matsumon-development/typst-fletcher-diagram)
 - レイアウト確認用の画像化: **Poppler (`pdftoppm`)**
 
 スキルはそれぞれ独立したリポジトリで公開しており、このリポジトリからは `.bob/skills/` 配下に git submodule として取り込んでいます。
-Bob への指示内容は [AGENT.md](AGENT.md) にまとめています。
+エージェントへの指示内容は [AGENTS.md](AGENTS.md)（IBM Bob が自動で読み込む）にまとめ、Claude Code 用の [CLAUDE.md](CLAUDE.md) から同じ内容を取り込んでいます。
 
 ## 使い方
 
@@ -28,7 +28,8 @@ Bob への指示内容は [AGENT.md](AGENT.md) にまとめています。
 
 ```
 .
-├── AGENT.md                      # Bob 向けの作業指示
+├── AGENTS.md                     # エージェント向けの作業指示（IBM Bob）
+├── CLAUDE.md                     # Claude Code 用（AGENTS.md を取り込む）
 ├── .gitmodules
 ├── README.md
 ├── .bob/skills/
